@@ -1,12 +1,14 @@
 // EDIT ME: your links, gallery and buttons all live here.
 const LINKS = [
-  ["Venmo", "https://venmo.com/u/YOUR_NAME"],
-  ["Apple Pay", "#"],
-  ["X", "https://x.com/YOUR_NAME"],
-  ["Instagram", "https://instagram.com/YOUR_NAME"],
-  ["Twitch", "https://twitch.tv/YOUR_NAME"]
+  ["Venmo", "https://venmo.com/u/sirenwins"],
+  ["Throne", "https://throne.com/sirenwins"],
+  ["Cash App", "https://cash.app/$sirenwins"],
+  ["Wishly", "https://wishly.live/princess"],
+  ["Twitter", "https://x.com/sirenwins"],
+  ["LoyalFans", "https://www.loyalfans.com/sirenwins"],
+  ["Twitch", "https://twitch.tv/findrug"]
 ];
-const HERO = { file: "media/hero.mp4", buttons: [["SEND", "#"], ["more of ME", "#"]] };
+const HERO = { file: "media/hero.mp4", buttons: [["SEND", "https://throne.com/sirenwins"], ["more of ME", "https://x.com/sirenwins"]] };
 // One name = a full-width row. Two names in [ ] = side by side.
 const GALLERY = [
   ["media/1.jpeg", "media/7.jpeg"],
@@ -45,16 +47,37 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("menu").inert) t
 
 document.querySelectorAll(".links").forEach(el => el.innerHTML = linkList);
 
-// Videos only load and play when they are near the screen (saves phone data).
+// Videos only load and play when they are near the screen.
 const watcher = new IntersectionObserver(items => items.forEach(({target, isIntersecting}) => {
   if (isIntersecting) target.play().catch(() => {});
   else target.pause();
 }), {rootMargin:"200px 0px"});
+
+// Tap a photo or video to see all of it, full screen.
+document.body.insertAdjacentHTML("beforeend", `<dialog id="viewer" aria-label="Full screen view"><button aria-label="Close">✕</button><div></div></dialog>`);
+const viewer = $("viewer"), stage = viewer.querySelector("div");
+function view(file, video){
+  const big = document.createElement(video ? "video" : "img");
+  if (video) Object.assign(big, {controls:true, autoplay:true, loop:true, muted:true, playsInline:true});
+  else big.alt = "";
+  big.src = file;
+  stage.replaceChildren(big);
+  viewer.showModal();
+}
+viewer.querySelector("button").onclick = () => viewer.close();
+viewer.onclick = e => { if (e.target === viewer || e.target === stage) viewer.close(); };
+viewer.onclose = () => stage.replaceChildren();
+
 function media(file){
   const video = /\.(mp4|webm|mov)$/i.test(file);
   const el = document.createElement(video ? "video" : "img");
   if (video) Object.assign(el, {muted:true, loop:true, playsInline:true, preload:"none"});
   else Object.assign(el, {alt:"", loading:"lazy", decoding:"async"});
+  el.tabIndex = 0;
+  el.setAttribute("role", "button");
+  el.setAttribute("aria-label", "View full screen");
+  el.onclick = () => view(file, video);
+  el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); view(file, video); } };
   el.onerror = () => {
     const p = document.createElement("div");
     p.className = "empty"; p.textContent = "Add " + file;
@@ -64,6 +87,7 @@ function media(file){
   if (video) watcher.observe(el);
   return el;
 }
+
 if ($("hero")) {
   $("hero").append(media(HERO.file));
   $("hero").insertAdjacentHTML("beforeend", `<div class="buttons">${HERO.buttons.map(([n,u])=>`<a href="${u}">${n}</a>`).join("")}</div>`);
