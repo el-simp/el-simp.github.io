@@ -1,4 +1,5 @@
 // EDIT ME: your links, gallery and buttons all live here.
+// EDIT ME: your links, gallery and buttons all live here.
 const LINKS = [
   ["Venmo", "https://venmo.com/u/sirenwins"],
   ["Throne", "https://throne.com/sirenwins"],
@@ -12,14 +13,17 @@ const HERO = { file: "media/hero.mp4", buttons: [["SEND", "https://throne.com/si
 // One name = a full-width row. Two names in [ ] = side by side.
 const GALLERY = [
   ["media/1.jpeg", "media/7.jpeg"],
-  "media/3.mp4",
-  ["media/6.jpeg", "media/12.jpeg"],
+  "media/6.jpeg",
+  ["media/3.mp4", "media/12.jpeg"],
   "media/4.jpeg",
   ["media/5.jpeg", "media/11.jpeg"],
   "media/8.jpeg",
   ["media/11.jpeg", "media/10.jpeg"],
+  ["media/13.jpeg", "media/14.jpeg"],
+  "media/15.jpeg",
+  ["media/16.jpeg", "media/17.jpeg"],
 ];
-const MAIN_LINK = ["My main link", "#"];
+const MAIN_LINK = ["Pay ME", "https://throne.com/sirenwins"];
 const PAGES = [["Home","index.html"],["About Me","about.html"],["Links","links.html"],["FAQ","faq.html"],["My Socials","socials.html"],["More Content","more.html"]];
 
 const here = location.pathname.split("/").pop() || "index.html";
@@ -71,7 +75,7 @@ viewer.onclose = () => stage.replaceChildren();
 function media(file){
   const video = /\.(mp4|webm|mov)$/i.test(file);
   const el = document.createElement(video ? "video" : "img");
-  if (video) Object.assign(el, {muted:true, loop:true, playsInline:true, preload:"none"});
+  if (video) Object.assign(el, {muted:true, loop:true, playsInline:true, preload:"metadata"});
   else Object.assign(el, {alt:"", loading:"lazy", decoding:"async"});
   el.tabIndex = 0;
   el.setAttribute("role", "button");
@@ -83,14 +87,20 @@ function media(file){
     p.className = "empty"; p.textContent = "Add " + file;
     el.replaceWith(p);
   };
+  // Remember the real shape so phones can show the whole thing.
+  el.addEventListener(video ? "loadedmetadata" : "load", () =>
+      el.style.setProperty("--r", video ? el.videoWidth / el.videoHeight : el.naturalWidth / el.naturalHeight));
   el.src = file;
   if (video) watcher.observe(el);
   return el;
 }
 
 if ($("hero")) {
-  $("hero").append(media(HERO.file));
-  $("hero").insertAdjacentHTML("beforeend", `<div class="buttons">${HERO.buttons.map(([n,u])=>`<a href="${u}">${n}</a>`).join("")}</div>`);
+  const shot = document.createElement("div");
+  shot.id = "shot";
+  shot.append(media(HERO.file));
+  shot.insertAdjacentHTML("beforeend", `<div class="buttons">${HERO.buttons.map(([n,u])=>`<a href="${u}">${n}</a>`).join("")}</div>`);
+  $("hero").append(shot);
   GALLERY.forEach(item => {
     const row = document.createElement("div");
     row.className = "row";
