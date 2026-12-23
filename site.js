@@ -9,13 +9,13 @@ const LINKS = [
 const HERO = { file: "media/hero.mp4", buttons: [["SEND", "#"], ["more of ME", "#"]] };
 // One name = a full-width row. Two names in [ ] = side by side.
 const GALLERY = [
-  "media/3.mp4",
   ["media/1.jpeg", "media/7.jpeg"],
+  "media/3.mp4",
+  ["media/6.jpeg", "media/12.jpeg"],
   "media/4.jpeg",
   ["media/5.jpeg", "media/11.jpeg"],
   "media/8.jpeg",
   ["media/11.jpeg", "media/10.jpeg"],
-  ["media/6.jpeg", "media/12.jpeg"],
 ];
 const MAIN_LINK = ["My main link", "#"];
 const PAGES = [["Home","index.html"],["About Me","about.html"],["Links","links.html"],["FAQ","faq.html"],["My Socials","socials.html"],["More Content","more.html"]];
