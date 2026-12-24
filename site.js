@@ -13,7 +13,7 @@ const GALLERY = [
   ["media/1.jpeg", "media/18.jpeg"],
   "media/23.jpeg",
   ["media/3.mp4", "media/selfie.jpeg"],
-  "media/slow.mp4",
+  "media/IMG_6491.mov",
   ["media/5.jpeg", "media/11.jpeg"],
   "media/8.jpeg",
   ["media/11.jpeg", "media/10.jpeg"],
