@@ -7,33 +7,33 @@ const LINKS = [
   ["WISHLY", "https://wishly.live/princess"],
   ["YOUPAY", "https://youpay.me/sirenwins"]
 ];
-const HERO = { file: "media/hero.mp4", buttons: [["SEND", "https://throne.com/sirenwins"], ["MORE OF ME", "https://x.com/sirenwins"]] };
+const HERO = { file: "media/hero.mp4", buttons: [["SEND IT ALL", "https://throne.com/sirenwins"], ["MORE OF ME", "https://x.com/sirenwins"]] };
 // One name = a full-width row. Two names in [ ] = side by side.
 const GALLERY = [
   ["media/1.jpeg", "media/18.jpeg"],
   "media/23.jpeg",
   ["media/3.mp4", "media/selfie.jpeg"],
   "media/IMG_6491.mov",
-  ["media/5.jpeg", "media/11.jpeg"],
-  "media/8.jpeg",
-  ["media/11.jpeg", "media/10.jpeg"],
-  ["media/13.jpeg", "media/14.jpeg"],
-  "media/15.jpeg",
-  ["media/16.jpeg", "media/17.jpeg"],
+  // ["media/25.jpeg", "media/11.jpeg"],
+  // "media/8.jpeg",
+  ["media/14.jpeg", "media/10.jpeg"],
+  // ["media/13.jpeg", "media/14.jpeg"],
+  "media/19.jpeg",
+  // ["media/16.jpeg", "media/17.jpeg"],
 ];
-const MAIN_LINK = ["Pay ME", "https://throne.com/sirenwins"];
-const PAGES = [["Home","index.html"],["all links & socials","links.html"],["faq","faq.html"],["fund princess","fund.html"],["how to serve","more.html"]];
+const MAIN_LINK = ["PAY ME", "https://throne.com/sirenwins"];
+const PAGES = [["home","index.html"],["fund princess","fund.html"],["all links & socials","links.html"],["how to serve","more.html"],["faq","faq.html"]];
 
 const here = location.pathname.split("/").pop() || "index.html";
 const nav = PAGES.map(([n,u]) => `<a href="${u}"${u===here?' aria-current="page"':""}>${n}</a>`).join("");
 const linkList = LINKS.map(([n,u]) => `<a href="${u}">${n}</a>`).join("");
 
 document.body.insertAdjacentHTML("afterbegin", `
-<header><button id="open" aria-label="Open menu" aria-expanded="false">☰</button><a class="name" href="index.html">SIRENE WINS.</a></header>
+<header><button id="open" aria-label="Open menu" aria-expanded="false">☰</button><a class="name" href="index.html">SIRENÉ WINS.</a></header>
 <div id="shade" hidden></div>
 <aside id="menu" inert><button id="close" aria-label="Close menu">✕</button><nav>${nav}</nav></aside>`);
 document.body.insertAdjacentHTML("beforeend", `
-<footer><a class="name" href="index.html">sirenism</a><nav>${nav}</nav><a class="main" href="${MAIN_LINK[1]}">${MAIN_LINK[0]}</a></footer>`);
+<footer><a class="name" href="index.html">YOU LOSE.</a><nav>${nav}</nav><a class="main" href="${MAIN_LINK[1]}">${MAIN_LINK[0]}</a></footer>`);
 
 const $ = id => document.getElementById(id);
 function toggle(open){
