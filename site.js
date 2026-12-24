@@ -1,21 +1,19 @@
 // EDIT ME: your links, gallery and buttons all live here.
 // EDIT ME: your links, gallery and buttons all live here.
 const LINKS = [
-  ["Venmo", "https://venmo.com/u/sirenwins"],
-  ["Throne", "https://throne.com/sirenwins"],
-  ["Cash App", "https://cash.app/$sirenwins"],
-  ["Wishly", "https://wishly.live/princess"],
-  ["Twitter", "https://x.com/sirenwins"],
-  ["LoyalFans", "https://www.loyalfans.com/sirenwins"],
-  ["Twitch", "https://twitch.tv/findrug"]
+  ["VENMO", "https://venmo.com/u/sirenwins"],
+  ["CASHAPP", "https://cash.app/$sirenwins"],
+  ["THRONE", "https://throne.com/sirenwins"],
+  ["WISHLY", "https://wishly.live/princess"],
+  ["YOUPAY", "https://youpay.me/sirenwins"]
 ];
-const HERO = { file: "media/hero.mp4", buttons: [["SEND", "https://throne.com/sirenwins"], ["more of ME", "https://x.com/sirenwins"]] };
+const HERO = { file: "media/hero.mp4", buttons: [["SEND", "https://throne.com/sirenwins"], ["MORE OF ME", "https://x.com/sirenwins"]] };
 // One name = a full-width row. Two names in [ ] = side by side.
 const GALLERY = [
-  ["media/1.jpeg", "media/7.jpeg"],
-  "media/6.jpeg",
-  ["media/3.mp4", "media/12.jpeg"],
-  "media/4.jpeg",
+  ["media/1.jpeg", "media/18.jpeg"],
+  "media/23.jpeg",
+  ["media/3.mp4", "media/selfie.jpeg"],
+  "media/slow.mp4",
   ["media/5.jpeg", "media/11.jpeg"],
   "media/8.jpeg",
   ["media/11.jpeg", "media/10.jpeg"],
@@ -24,18 +22,18 @@ const GALLERY = [
   ["media/16.jpeg", "media/17.jpeg"],
 ];
 const MAIN_LINK = ["Pay ME", "https://throne.com/sirenwins"];
-const PAGES = [["Home","index.html"],["About Me","about.html"],["Links","links.html"],["FAQ","faq.html"],["My Socials","socials.html"],["More Content","more.html"]];
+const PAGES = [["Home","index.html"],["all links & socials","links.html"],["faq","faq.html"],["fund princess","fund.html"],["how to serve","more.html"]];
 
 const here = location.pathname.split("/").pop() || "index.html";
 const nav = PAGES.map(([n,u]) => `<a href="${u}"${u===here?' aria-current="page"':""}>${n}</a>`).join("");
 const linkList = LINKS.map(([n,u]) => `<a href="${u}">${n}</a>`).join("");
 
 document.body.insertAdjacentHTML("afterbegin", `
-<header><button id="open" aria-label="Open menu" aria-expanded="false">☰</button><a class="name" href="index.html">sirené</a></header>
+<header><button id="open" aria-label="Open menu" aria-expanded="false">☰</button><a class="name" href="index.html">SIRENE WINS.</a></header>
 <div id="shade" hidden></div>
 <aside id="menu" inert><button id="close" aria-label="Close menu">✕</button><nav>${nav}</nav></aside>`);
 document.body.insertAdjacentHTML("beforeend", `
-<footer><a class="name" href="index.html">sirené</a><nav>${nav}</nav><a class="main" href="${MAIN_LINK[1]}">${MAIN_LINK[0]}</a></footer>`);
+<footer><a class="name" href="index.html">sirenism</a><nav>${nav}</nav><a class="main" href="${MAIN_LINK[1]}">${MAIN_LINK[0]}</a></footer>`);
 
 const $ = id => document.getElementById(id);
 function toggle(open){
@@ -108,3 +106,4 @@ if ($("hero")) {
     $("gallery").append(row);
   });
 }
+document.getElementById("gallery")?.insertAdjacentHTML("beforebegin", `<p class="note">Worship Me</p>`);

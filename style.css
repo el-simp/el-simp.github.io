@@ -1,4 +1,5 @@
-:root{--night:#8f6266;--pink:#f8dfde;--white:#fbf6f5}
+@import url("https://fonts.googleapis.com/css2?family=Italianno&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap");:root{--night:#8f6266;--pink:#f8dfde;--white:#fbf6f5}
 *{box-sizing:border-box;margin:0}
 body{background:var(--night);color:var(--white);font:300 15px/1.7 Jost,system-ui,sans-serif;letter-spacing:.03em}
 body:not(.home){background:linear-gradient(#8f6266d9,#8f6266d9),url(media/1.jpg) center/cover fixed,var(--night)}
@@ -98,3 +99,71 @@ html:has(#viewer[open]){overflow:hidden}
   footer a{min-height:30px}
   footer .name{font-size:1.2rem}
 }
+.name{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:200;letter-spacing:.02em}
+header .name{font-size:2.8rem;line-height:1}
+/*@font-face{*/
+/*  font-family:"Exmouth";*/
+/*  src:url("exmouth.ttf");*/
+/*}*/
+/*.name{font-family:"Exmouth",Italiana,serif;letter-spacing:0}*/
+/*header .name{font-size:2.2rem}*/
+
+.note{
+  height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:1;
+  top:35px;
+  pointer-events:none;
+  text-align:center;
+  padding:0 20px;
+  font-family:"Italianno",cursive;
+  font-size:2.4rem;
+  line-height:1.1;
+  color:#fff;
+  text-shadow:0 1px 10px #000c,0 0 4px #0008;
+}
+.name,.note{
+  font-family:"Pinyon Script",cursive;
+  font-style:normal;
+  font-weight:400;
+  letter-spacing:.03em;
+  text-shadow:0 0 6px #fff9,0 0 18px #fff6 !important;
+}
+header .name{font-size:2.2rem;line-height:1.1}
+
+/* Same font for both, dark shadow over photos */
+.name,.note{font-family:"Pinyon Script",cursive}
+
+.note{text-shadow:0 1px 3px #000,0 0 12px #000b !important}
+.buttons a{text-shadow:0 1px 4px #000}
+
+@media(min-width:900px){
+  .home header .name,#hero .links{text-shadow:0 1px 3px #000,0 0 12px #000b !important}
+}
+
+/* Bold glowing name */
+.name{
+  font-family:Jost,sans-serif;
+  font-weight:400;
+  letter-spacing:.12em;
+  text-shadow:0 0 6px #fff,0 0 16px #ff9fb8 !important;
+}
+header .name{font-size:1.7rem;line-height:1.2}
+footer .name{font-size:1.7rem}
+
+@media(min-width:900px){
+  .home header .name{text-shadow:0 1px 3px #000,0 0 14px #fff9 !important}
+}
+
+/* White glow on home links */
+#hero .links{text-shadow:0 0 5px #fff,0 0 14px #fff !important}
+
+@media(min-width:900px){
+  #hero .links{text-shadow:0 1px 3px #000,0 0 14px #fff9 !important}
+}
+
+
+
