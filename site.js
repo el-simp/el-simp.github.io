@@ -11,19 +11,17 @@ const LINKS = [
 const HERO = {
   file: "media/hero.mp4",
   buttons: [
-    ["SEND IT ALL", "https://throne.com/sirenwins"],
-    ["MORE OF ME", "https://x.com/sirenwins"]
+    ["SEND IT ALL", "fund.html"],
+    ["MORE OF ME", "links.html"]
   ]
 };
 
 // One name = a full-width row. Two names in [ ] = side by side.
 const GALLERY = [
   ["media/1.jpeg", "media/18.jpeg"],
-  "media/23.jpeg",
+  "media/23-b.jpeg",
   ["media/3.mp4", "media/selfie.jpeg"],
   "media/IMG_6491.mov",
-  // ["media/25.jpeg", "media/11.jpeg"],
-  // "media/8.jpeg",
   ["media/14.jpeg", "media/10.jpeg"],
   // ["media/13.jpeg", "media/14.jpeg"],
   "media/19.jpeg",
@@ -196,3 +194,5 @@ document.getElementById("gallery")?.insertAdjacentHTML(
   "beforebegin",
   `<p class="note">Worship Me</p>`
 );
+
+document.querySelector(".buttons")?.append(document.querySelector("#hero .links"));
