@@ -17,9 +17,9 @@ body {
 }
 body:not(.home) {
   background:
-    linear-gradient(#080808d9, #080808d9),
-    url(media/1.jpg) center/cover fixed,
-    var(--night);
+          linear-gradient(#080808d9, #080808d9),
+          url(media/1.jpg) center/cover fixed,
+          var(--night);
 }
 a {
   color: inherit;
@@ -559,3 +559,47 @@ footer .name {
 @media(min-width:900px){
   .buttons{align-content:flex-end;padding-bottom:6%}
 }
+
+/* Fund page cards */
+body.fund main { max-width: 960px; text-align: center; }
+#fund {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 32px 16px;
+}
+.card { display: flex; flex-direction: column; align-items: center; }
+.card .pic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #1b1b1b;
+  font-size: .75rem;
+}
+.card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.card h2 { font: 400 1.25rem Italiana, Georgia, serif; margin-top: 10px; }
+.card p { color: var(--pink); margin-bottom: 10px; }
+.card .send {
+  margin-top: auto;
+  min-height: 44px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fbf6f599;
+}
+.card .send:hover { background: var(--pink); border-color: var(--pink); color: #5a3a3e; }
+
+/* Fund page video */
+.fund-video {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  height: 85dvh;
+  object-fit: cover;
+  background: #1b1b1b;
+}
+body.fund main { padding-top: 32px; }

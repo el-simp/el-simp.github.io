@@ -28,6 +28,17 @@ const GALLERY = [
   // ["media/16.jpeg", "media/17.jpeg"],
 ];
 
+// FUND PAGE: one line per card. Change the picture, title, amount and link.
+//TRIBUTE, PAY MY RENT, SEND FOR MY HAIR, SEND FOR DRINKS, PAY ME TO SHOP, SEND FOR DINNER|
+const FUND = [
+  { pic: "media/fund-1.jpeg", title: "TRIBUTE",  amount: "$50",  link: "https://throne.com/sirenwins" },
+  { pic: "media/fund-2.jpeg", title: "PAY MY RENT",   amount: "$60",  link: "https://throne.com/sirenwins" },
+  { pic: "media/fund-1.jpeg", title: "SEND FOR MY HAIR",    amount: "$150", link: "https://throne.com/sirenwins" },
+  { pic: "media/fund-4.jpeg", title: "SEND FOR DRINKS", amount: "$300", link: "https://throne.com/sirenwins" },
+  { pic: "media/fund-1.jpeg", title: "PAY ME TO SHOP", amount: "$300", link: "https://throne.com/sirenwins" },
+  { pic: "media/fund-1.jpeg", title: "SEND FOR DINNER", amount: "$300", link: "https://throne.com/sirenwins" }
+];
+
 const MAIN_LINK = ["PAY ME", "https://throne.com/sirenwins"];
 
 const PAGES = [
@@ -41,11 +52,11 @@ const PAGES = [
 const here = location.pathname.split("/").pop() || "index.html";
 
 const nav = PAGES.map(([n, u]) =>
-  `<a href="${u}"${u === here ? ' aria-current="page"' : ""}>${n}</a>`
+    `<a href="${u}"${u === here ? ' aria-current="page"' : ""}>${n}</a>`
 ).join("");
 
 const linkList = LINKS.map(([n, u]) =>
-  `<a href="${u}">${n}</a>`
+    `<a href="${u}">${n}</a>`
 ).join("");
 
 document.body.insertAdjacentHTML("afterbegin", `
@@ -175,8 +186,8 @@ if ($("hero")) {
   shot.insertAdjacentHTML("beforeend", `
     <div class="buttons">
       ${HERO.buttons.map(([n, u]) =>
-        `<a href="${u}">${n}</a>`
-      ).join("")}
+      `<a href="${u}">${n}</a>`
+  ).join("")}
     </div>
   `);
 
@@ -191,8 +202,27 @@ if ($("hero")) {
 }
 
 document.getElementById("gallery")?.insertAdjacentHTML(
-  "beforebegin",
-  `<p class="note">Worship Me</p>`
+    "beforebegin",
+    `<p class="note">Worship Me</p>`
 );
 
 document.querySelector(".buttons")?.append(document.querySelector("#hero .links"));
+
+// Build the fund cards
+if ($("fund")) {
+  $("fund").innerHTML = FUND.map(({ pic, title, amount, link }) => `
+    <article class="card">
+      <a class="pic" href="${link}" tabindex="-1" aria-hidden="true">
+        <img src="${pic}" alt="" loading="lazy">
+        <span>Add ${pic}</span>
+      </a>
+      <h2>${title}</h2>
+      <p>${amount}</p>
+      <a class="send" href="${link}" aria-label="Send ${amount} for ${title}">Send</a>
+    </article>`).join("");
+
+  // If a picture is missing, show its file name instead
+  $("fund").querySelectorAll("img").forEach(img => {
+    img.onerror = () => img.remove();
+  });
+}
