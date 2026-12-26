@@ -35,7 +35,7 @@ const FUND = [
   { pic: "media/fund-2.jpeg", title: "PAY MY RENT",   amount: "$60",  link: "https://throne.com/sirenwins" },
   { pic: "media/fund-1.jpeg", title: "SEND FOR MY HAIR",    amount: "$150", link: "https://throne.com/sirenwins" },
   { pic: "media/fund-4.jpeg", title: "SEND FOR DRINKS", amount: "$300", link: "https://throne.com/sirenwins" },
-  { pic: "media/fund-1.jpeg", title: "PAY ME TO SHOP", amount: "$300", link: "https://throne.com/sirenwins" },
+  { pic: "media/fund-2.jpeg", title: "PAY ME TO SHOP", amount: "$300", link: "https://throne.com/sirenwins" },
   { pic: "media/fund-1.jpeg", title: "SEND FOR DINNER", amount: "$300", link: "https://throne.com/sirenwins" }
 ];
 
