@@ -1,11 +1,11 @@
-
 // EDIT ME: your links, gallery and buttons all live here.
 const LINKS = [
   ["VENMO", "https://venmo.com/u/sirenwins"],
   ["CASHAPP", "https://cash.app/$sirenwins"],
   ["THRONE", "https://throne.com/sirenwins"],
   ["WISHLY", "https://wishly.live/princess"],
-  ["YOUPAY", "https://youpay.me/sirenwins"]
+  ["YOUPAY", "https://youpay.me/sirenwins"],
+  ["CRYPTO", "crypto.html"]
 ];
 
 const HERO = {
@@ -31,12 +31,22 @@ const GALLERY = [
 // FUND PAGE: one line per card. Change the picture, title, amount and link.
 //TRIBUTE, PAY MY RENT, SEND FOR MY HAIR, SEND FOR DRINKS, PAY ME TO SHOP, SEND FOR DINNER|
 const FUND = [
-  { pic: "media/fund-1.jpeg", title: "TRIBUTE",  amount: "$50",  link: "https://throne.com/sirenwins" },
-  { pic: "media/fund-2.jpeg", title: "SEND FOR MY NAILS",   amount: "$60",  link: "https://throne.com/sirenwins" },
-  { pic: "media/fund-1.jpeg", title: "SEND FOR MY HAIR",    amount: "$150", link: "https://throne.com/sirenwins" },
-  { pic: "media/fund-4.jpeg", title: "SEND FOR DRINKS", amount: "$300", link: "https://throne.com/sirenwins" },
-  { pic: "media/fund-2.jpeg", title: "PAY ME TO SHOP", amount: "$300", link: "https://throne.com/sirenwins" },
-  { pic: "media/fund-1.jpeg", title: "SEND FOR DINNER", amount: "$300", link: "https://throne.com/sirenwins" }
+  { pic: "media/exist.jpeg", title: "TO EXIST",  amount: "$50",  link: "https://throne.com/sirenwins/item/c6485812-11ca-459a-933f-59d0c419ec74" },
+  { pic: "media/drinks.jpeg", title: "DRINKS", amount: "$65", link: "https://throne.com/sirenwins/item/e87ab8ee-e914-4f46-806b-647b0a625482" },
+  { pic: "media/dinner.jpeg", title: "DINNER", amount: "$165", link: "https://throne.com/sirenwins/item/5eaa5a11-9505-435a-9b10-ebecd77a6a8b" },
+
+  { pic: "media/fund-2.jpeg", title: "NAILS",   amount: "$222",  link: "https://throne.com/sirenwins/item/997ea9e1-57d2-4965-a941-39308daf7e5c" },
+  { pic: "media/hair.jpeg", title: "HAIR",    amount: "$245", link: "https://throne.com/sirenwins/item/9afd0517-1e63-4958-b0dd-b0b53a249c01" },
+  { pic: "media/shopping.mov", title: "SHOPPING", amount: "$777", link: "https://throne.com/sirenwins/item/f343b8a3-ed67-4307-8b99-38f9f77c9601" }
+];
+
+// CRYPTO PAGE: paste each wallet address between the quotes.
+// Cards with an empty address say "Coming soon".
+const WALLETS = [
+  { name: "Bitcoin",  network: "Bitcoin",  address: "" },
+  { name: "Ethereum", network: "Ethereum", address: "" },
+  { name: "USDT",     network: "Tron (TRC-20)", address: "" },
+  { name: "Solana",   network: "Solana",   address: "" },
 ];
 
 const MAIN_LINK = ["PAY ME", "https://throne.com/sirenwins"];
@@ -224,5 +234,29 @@ if ($("fund")) {
   // If a picture is missing, show its file name instead
   $("fund").querySelectorAll("img").forEach(img => {
     img.onerror = () => img.remove();
+  });
+}
+
+// Build the crypto wallet list
+if ($("wallets")) {
+  $("wallets").innerHTML = WALLETS.map(({ name, network, address }) => `
+    <section class="wallet">
+      <h2>${name}</h2>
+      <code>${address.trim() || "Coming soon"}</code>
+      ${address.trim() ? `<button type="button" data-address="${address.trim()}">Copy address</button>` : ""}
+    </section>`).join("");
+
+  $("wallets").querySelectorAll("button").forEach(btn => {
+    btn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.address);
+        btn.textContent = "Copied";
+      } catch {
+        // Copying can be blocked, so highlight the address instead
+        getSelection().selectAllChildren(btn.previousElementSibling);
+        btn.textContent = "Press and hold to copy";
+      }
+      setTimeout(() => (btn.textContent = "Copy address"), 2500);
+    };
   });
 }

@@ -603,3 +603,11 @@ body.fund main { max-width: 960px; text-align: center; }
   background: #1b1b1b;
 }
 body.fund main { padding-top: 32px; }
+
+/* Crypto page */
+body.crypto main { text-align: center; }
+.wallet { padding: 22px 0; border-top: 1px solid #fbf6f533; }
+.wallet h2 { font: 400 1.4rem Italiana, Georgia, serif; }
+.wallet p { color: var(--pink); font-size: .85rem; }
+.wallet code { display: block; margin: 10px 0; overflow-wrap: anywhere; user-select: all; }
+.wallet button { border: 1px solid #fbf6f599; padding: 8px 22px; font: inherit; }
