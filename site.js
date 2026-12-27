@@ -32,7 +32,7 @@ const GALLERY = [
 //TRIBUTE, PAY MY RENT, SEND FOR MY HAIR, SEND FOR DRINKS, PAY ME TO SHOP, SEND FOR DINNER|
 const FUND = [
   { pic: "media/fund-1.jpeg", title: "TRIBUTE",  amount: "$50",  link: "https://throne.com/sirenwins" },
-  { pic: "media/fund-2.jpeg", title: "PAY MY RENT",   amount: "$60",  link: "https://throne.com/sirenwins" },
+  { pic: "media/fund-2.jpeg", title: "SEND FOR MY NAILS",   amount: "$60",  link: "https://throne.com/sirenwins" },
   { pic: "media/fund-1.jpeg", title: "SEND FOR MY HAIR",    amount: "$150", link: "https://throne.com/sirenwins" },
   { pic: "media/fund-4.jpeg", title: "SEND FOR DRINKS", amount: "$300", link: "https://throne.com/sirenwins" },
   { pic: "media/fund-2.jpeg", title: "PAY ME TO SHOP", amount: "$300", link: "https://throne.com/sirenwins" },
