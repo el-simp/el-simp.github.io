@@ -59,12 +59,12 @@ const SECTIONS = [
       ["SNAPCHAT", ""],
     ]},
   { title: "TELE FOR SIRENSEXUALS 🧸", links: [
-      ["t.me/sirensexual", "https://t.me/sirensexual"],
+      ["Telegram", "https://t.me/sirensexual"],
     ]},
   { title: "MY ONLY TWITTER (X) ACCOUNTS", links: [
-      ["main @sirenwins", "https://x.com/sirenwins"],
-      ["backup @findrug", "https://x.com/findrug"],
-      ["bnwo @narcoticbrat", "https://x.com/narcoticbrat"],
+      ["main", "https://x.com/sirenwins"],
+      ["backup", "https://x.com/findrug"],
+      ["bnwo", "https://x.com/narcoticbrat"],
     ]},
   { title: "DISPENSE.", links: [
       ["VENMO (favorite)", "https://venmo.com/u/sirenwins"],
