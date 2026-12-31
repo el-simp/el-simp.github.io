@@ -645,3 +645,19 @@ body.hub h1 {
   font: 600 1.5rem/1.4 Quicksand, system-ui, sans-serif;
   letter-spacing: .04em;
 }
+
+/* Links page: video at the bottom */
+body.hub main { padding-top: 110px; min-height: 0; }
+/* "Anything For Princess." on top of the video */
+.video-wrap { position: relative; }
+.video-wrap .sign {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8%;
+  margin: 0;
+  padding: 0 20px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 3px #000, 0 0 12px #000b;
+}
