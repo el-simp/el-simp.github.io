@@ -49,6 +49,33 @@ const WALLETS = [
   { name: "Solana",   network: "Solana",   address: "" },
 ];
 
+// LINKS PAGE: each section has a title and its links: [label, address].
+// A link with an empty address "" stays hidden until you add one.
+const SECTIONS = [
+  { title: "CONTENT + LIVES", links: [
+      ["FANSLY", "https://fansly.com/finbrat"],
+      ["LOYALFANS", ""],
+      ["TWITCH", ""],
+      ["SNAPCHAT", ""],
+    ]},
+  { title: "TELE FOR SIRENSEXUALS 🧸", links: [
+      ["t.me/sirensexual", "https://t.me/sirensexual"],
+    ]},
+  { title: "MY ONLY TWITTER (X) ACCOUNTS", links: [
+      ["main @sirenwins", "https://x.com/sirenwins"],
+      ["backup @findrug", "https://x.com/findrug"],
+      ["bnwo @narcoticbrat", "https://x.com/narcoticbrat"],
+    ]},
+  { title: "DISPENSE.", links: [
+      ["VENMO (favorite)", "https://venmo.com/u/sirenwins"],
+      ["CASHAPP", "https://cash.app/$sirenwins"],
+      ["THRONE", "https://throne.com/sirenwins"],
+      ["WISHLY", "https://wishly.live/princess"],
+      ["CRYPTO", "crypto.html"],
+      ["YOUPAY", "https://youpay.me/sirenwins"],
+    ], note: `send gift cards to <a href="mailto:findomgod111@gmail.com">findomgod111@gmail.com</a>` },
+];
+
 const MAIN_LINK = ["PAY ME", "https://throne.com/sirenwins"];
 
 const PAGES = [
@@ -56,6 +83,7 @@ const PAGES = [
   ["fund princess", "fund.html"],
   ["all links & socials", "links.html"],
   ["how to serve", "more.html"],
+  ["crypto", "crypto.html"],
   ["faq", "faq.html"]
 ];
 
@@ -223,13 +251,21 @@ if ($("fund")) {
   $("fund").innerHTML = FUND.map(({ pic, title, amount, link }) => `
     <article class="card">
       <a class="pic" href="${link}" tabindex="-1" aria-hidden="true">
-        <img src="${pic}" alt="" loading="lazy">
+        ${/\.(mp4|webm|mov)$/i.test(pic)
+      ? `<video data-src="${pic}" poster="${pic.replace(/\.\w+$/, "-poster.jpg")}" muted loop playsinline preload="none"></video>`
+      : `<img src="${pic}" alt="" loading="lazy">`}
         <span>Add ${pic}</span>
       </a>
       <h2>${title}</h2>
       <p>${amount}</p>
       <a class="send" href="${link}" aria-label="Send ${amount} for ${title}">Send</a>
     </article>`).join("");
+
+  // Card videos load and play when they are close to the screen
+  $("fund").querySelectorAll("video").forEach(video => {
+    video.muted = true;
+    watcher.observe(video);
+  });
 
   // If a picture is missing, show its file name instead
   $("fund").querySelectorAll("img").forEach(img => {
@@ -259,4 +295,14 @@ if ($("wallets")) {
       setTimeout(() => (btn.textContent = "Copy address"), 2500);
     };
   });
+}
+
+// Build the sections on the links page
+if ($("hub")) {
+  $("hub").innerHTML = SECTIONS.map(({ title, links, note }) => `
+    <section>
+      <h2>${title}</h2>
+      ${links.filter(([, url]) => url).map(([n, url]) => `<a href="${url}">${n}</a>`).join("")}
+      ${note ? `<p>${note}</p>` : ""}
+    </section>`).join("");
 }
