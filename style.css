@@ -639,3 +639,9 @@ body.hub main { padding-top: 32px; text-align: center; }
 #hub p { font-size: .85rem; overflow-wrap: anywhere; }
 #hub p a { border-bottom: 1px solid; }
 .sign { font: 400 2.4rem/1.3 "Pinyon Script", cursive; margin-top: 48px; }
+
+/* Links page heading: soft, not cursive */
+body.hub h1 {
+  font: 600 1.5rem/1.4 Quicksand, system-ui, sans-serif;
+  letter-spacing: .04em;
+}
