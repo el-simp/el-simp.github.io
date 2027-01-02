@@ -32,11 +32,11 @@ const GALLERY = [
 //TRIBUTE, PAY MY RENT, SEND FOR MY HAIR, SEND FOR DRINKS, PAY ME TO SHOP, SEND FOR DINNER|
 const FUND = [
   { pic: "media/exist.jpeg", title: "TO EXIST",  amount: "$50",  link: "https://throne.com/sirenwins/item/c6485812-11ca-459a-933f-59d0c419ec74" },
-  { pic: "media/drinks.jpeg", title: "DRINKS", amount: "$65", link: "https://throne.com/sirenwins/item/e87ab8ee-e914-4f46-806b-647b0a625482" },
-  { pic: "media/dinner.jpeg", title: "DINNER", amount: "$165", link: "https://throne.com/sirenwins/item/5eaa5a11-9505-435a-9b10-ebecd77a6a8b" },
+  { pic: "media/drinks.jpeg", title: "DRINKS", amount: "$60", link: "https://throne.com/sirenwins/item/e87ab8ee-e914-4f46-806b-647b0a625482" },
+  { pic: "media/dinner.jpeg", title: "DINNER", amount: "$150", link: "https://throne.com/sirenwins/item/5eaa5a11-9505-435a-9b10-ebecd77a6a8b" },
 
   { pic: "media/fund-2.jpeg", title: "NAILS",   amount: "$222",  link: "https://throne.com/sirenwins/item/997ea9e1-57d2-4965-a941-39308daf7e5c" },
-  { pic: "media/hair.jpeg", title: "HAIR",    amount: "$245", link: "https://throne.com/sirenwins/item/9afd0517-1e63-4958-b0dd-b0b53a249c01" },
+  { pic: "media/hair.jpeg", title: "HAIR",    amount: "$250", link: "https://throne.com/sirenwins/item/9afd0517-1e63-4958-b0dd-b0b53a249c01" },
   { pic: "media/shopping.mov", title: "SHOPPING", amount: "$777", link: "https://throne.com/sirenwins/item/f343b8a3-ed67-4307-8b99-38f9f77c9601" }
 ];
 
@@ -83,7 +83,6 @@ const PAGES = [
   ["fund princess", "fund.html"],
   ["all links & socials", "links.html"],
   ["how to serve", "more.html"],
-  ["crypto", "crypto.html"],
   ["faq", "faq.html"]
 ];
 
@@ -305,4 +304,31 @@ if ($("hub")) {
       ${links.filter(([, url]) => url).map(([n, url]) => `<a href="${url}">${n}</a>`).join("")}
       ${note ? `<p>${note}</p>` : ""}
     </section>`).join("");
+}
+
+// Age gate
+let isAdult = false;
+try { isAdult = localStorage.getItem("age-ok") === "yes"; } catch {}
+
+if (!isAdult) {
+  const gate = document.createElement("dialog");
+  gate.id = "age";
+  gate.setAttribute("aria-label", "Age check");
+  gate.innerHTML = `
+    <h2>Are you 18+?</h2>
+    <p>This site is for adults only.</p>
+    <button type="button" id="age-yes">Yes, I'm 18+</button>
+    <a href="https://www.google.com">No, take me out</a>`;
+  document.body.append(gate);
+  gate.showModal();
+
+  $("age-yes").onclick = () => {
+    isAdult = true;
+    try { localStorage.setItem("age-ok", "yes"); } catch {}
+    gate.close();
+  };
+
+  // Keep it open if someone presses Escape
+  gate.addEventListener("cancel", e => e.preventDefault());
+  gate.addEventListener("close", () => { if (!isAdult) gate.showModal(); });
 }
