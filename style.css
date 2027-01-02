@@ -661,3 +661,23 @@ body.hub main { padding-top: 110px; min-height: 0; }
   color: #fff;
   text-shadow: 0 1px 3px #000, 0 0 12px #000b;
 }
+
+/* Video and photo side by side at the top */
+/* Video and photo side by side, nothing cropped */
+/* Video and photo: same height, nothing cropped */
+.top-split {
+  display: flex;
+  align-items: flex-start;
+}
+.top-split > * {
+  display: block;
+  flex: calc(var(--r, .5625) * 100) 1 0;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: var(--r, .5625);
+  object-fit: contain;
+}
+body.hub main { padding-top: 32px; }
+body.hub header {
+  background: linear-gradient(#000a, transparent);
+}
